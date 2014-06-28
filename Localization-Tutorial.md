@@ -1,0 +1,27 @@
+Files for localization are in https://github.com/HarpyWar/pvpgn/tree/master/conf/i18n
+
+Supported languages are: `English`, `Russian`, `German`, `Czech`, `Spanish`, `French`, `Italian`, `Japanese`, `Korean`, `Polish`, `Chinese`
+
+All files are plain text, except `common-*.xml` &mdash; it contains hardcoded strings. Next tips related to this file.
+
+* You can save original sequence of arguments:
+```xml
+ <original>hello {} world {}/{}/{}</original> <!-- hello my world one/two/three -->
+ <translate>привет {} мир{}/{}/{}</translate> <!-- привет my мир one/two/three -->
+```
+* Or swap argument positions:
+```xml
+ <original>hello {} world {}/{}/{}</original> <!-- hello my world one/two/three -->
+ <translate>привет {1} мир{3}/{2}/{0}</translate> <!-- привет one мир three/two/my -->
+```
+* When you edit strings, you have to replace next symbols if they were added (update utility replaces it automatically for new strings): 
+ `<`&rarr;`&lt;`, `>`&rarr;`&gt;`, `\"`&rarr;`"`
+* If you need to display braces then use double braces (`{{}}` will output `{}`)
+* If you are changed > 5% of the text in `common-*.xml` then you can add your author name in `<authors>` section. This is not used anywhere, just a hall of fame.
+* If you edit any localized hardcoded string in `*.cpp`, `*.h`, `*.lua`, you have to edit that string in <original> section of all `common-*.xml` files.
+* If you add a new localized hardcoded string in `*.cpp`, `*.h`, `*.lua`, you have to run utility from `scripts\localize\update.bat` &mdash; it will correctly update all `common-*.xml` files, and new string will be added. Then find not-translated string in text-editor by `<translate> </translate>`
+* You have to use double quotes in Lua scripts (not single quotes) in localize function:
+```lua
+a = localize(username, "hello \"{}\"", "world") -- correct
+b = localize(username, 'hello "{}"', "world") -- incorrect
+```
