@@ -14,7 +14,7 @@ All files are plain text, except `common-*.xml` &mdash; it contains hardcoded st
  <original>hello {} world {}/{}/{}</original> <!-- hello my world one/two/three -->
  <translate>привет {1} мир{3}/{2}/{0}</translate> <!-- привет one мир three/two/my -->
 ```
-* `refid="123" in ``<translate refid="123" />` means that translation refers to `<string id="123"></string>` translation. Actually you can ignore these lines, or add your own references if your translations are duplicates.
+* `refid="123"` in `<translate refid="123" />` means that translation refers to `<string id="123">...</string>` translation. Actually you can ignore these lines, or add your own references if your translations are duplicates.
 * When you edit strings, you have to replace next symbols if they were added (update utility replaces it automatically for new strings): 
  `<`&rarr;`&lt;`, `>`&rarr;`&gt;`, `\"`&rarr;`"`
 * If you need to display braces then use double braces (`{{}}` will output `{}`)
