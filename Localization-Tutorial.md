@@ -26,3 +26,4 @@ All files are plain text, except `common-*.xml` &mdash; it contains hardcoded st
 a = localize(username, "hello \"{}\"", "world") -- correct
 b = localize(username, 'hello "{}"', "world") -- incorrect
 ```
+* Use [pvpgn_localize_validator.exe](https://github.com/HarpyWar/pvpgn/raw/master/scripts/localize/pvpgn_localize_validator.exe) to validate XML translation file (*it needs installed [Microsoft.NET Framework 4.0](https://github.com/HarpyWar/bni-icon-builder/blob/master/www.google.com/search?q=microsoft+framework+4.0+client+profile&oq=microsoft+framework+4.0+client+pr&sourceid=chrome&ie=UTF-8)*)
