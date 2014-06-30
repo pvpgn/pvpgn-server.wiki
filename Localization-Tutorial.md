@@ -1,6 +1,6 @@
-Files that are needed for localization are in root of the directory [i18n](https://github.com/HarpyWar/pvpgn/tree/master/conf/i18n). They should be saved with the same names in a language directory. 
+Files that are needed for localization are in root of the directory [i18n](https://github.com/HarpyWar/pvpgn/tree/master/conf/i18n). They must be saved with the same names in a language directory. 
 
-Supported languages are: `English`, `Russian`, `German`, `Czech`, `Spanish`, `French`, `Italian`, `Japanese`, `Korean`, `Polish`, `Chinese`. Please tell me if you have a game client with other language.
+Supported languages are: `English`, `Russian`, `German`, `Czech`, `Spanish`, `French`, `Italian`, `Japanese`, `Korean`, `Polish`, `Chinese`. Please let us know if you have a game client with other language.
 
 All files are plain text, except `common.xml` &mdash; it contains hardcoded strings. Next tips related to this file.
 
