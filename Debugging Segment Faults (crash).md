@@ -16,7 +16,7 @@ Linux
 
 4. Run PvPGN from `/usr/local/sbin/bnetd` and reproduce a server crash. Crash dump should be written into a file named `core`. On my system it appears in the root directory `/core`. On your system it can be located near the program `bnetd` and with other file name like `core.12345` where 12345 is a `bnetd` process id.
 
-Install utility gdb with `apt-get install gdb`. Open a crash dump file using syntax `gdb PATH_TO_BNETD PATH_TO_CRASH_DUMP`. For example: `gdb /usr/local/sbin/bnetd /core`
+5. Install utility gdb with `apt-get install gdb`. Open a crash dump file using syntax `gdb PATH_TO_BNETD PATH_TO_CRASH_DUMP`. For example: `gdb /usr/local/sbin/bnetd /core`
 ```
 # gdb bnetd /core
 GNU gdb (GDB) 7.4.1-debian
