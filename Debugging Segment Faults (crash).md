@@ -12,7 +12,7 @@ Linux
 `cmake -D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -g" -D WITH_MYSQL=true -D WITH_LUA=true ../`
 2. Run `make && make install` as usually to build and install PvPGN files.
 
-3. Run command `ulimit -c`. If it's set to `0` then execute `ulimit -c unlimited`. Otherwise crash dump will not be able to write into a file.
+3. Run command `ulimit -c`. If output is `0` then set it to unlimit by running `ulimit -c unlimited`. Otherwise crash dump will not be able to write into a file.
 
 4. Run PvPGN from `/usr/local/sbin/bnetd` and reproduce a server crash. Crash dump should be written into a file named `core`. On my system it appears in the root directory `/core`. On your system it can be located near the program `bnetd` and with other file name like `core.12345` where 12345 is a `bnetd` process id.
 
