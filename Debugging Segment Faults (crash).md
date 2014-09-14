@@ -54,6 +54,6 @@ Write `bt full` &mdash; this will show a full stack trace:
 (gdb) q
 #
 ```
-To quit from gdb write `q`.
+To exit from gdb write `q`.
 
 Well, now copy all the output text from `gdb` utility, upload on http://pastebin.com and create a new issue with a bug report.
