@@ -14,7 +14,7 @@ Linux
 
 3. Run command `ulimit -c`. If output is `0` then set it to unlimit by running `ulimit -c unlimited`. Otherwise crash dump will not be able to write into a file.
 
-4. Run PvPGN from `/usr/local/sbin/bnetd` and reproduce a server crash. Crash dump should be written into a file named `core`. On my system it appears in the root directory `/core`. On your system it can be located near the program `bnetd` and with other file name like `core.12345` where 12345 is a `bnetd` process id.
+4. Run PvPGN from `/usr/local/sbin/bnetd` and reproduce a server crash. Crash dump should be written into a file named `core`. On my system it appears in the root directory `/`, so full path to the file is `/core`. On your system it can be located near the program `bnetd` and with other file name like `core.12345` where 12345 is a `bnetd` process id.
 
 5. Install utility gdb with `apt-get install gdb`. Open a crash dump file using syntax `gdb PATH_TO_BNETD PATH_TO_CRASH_DUMP`. For example: `gdb /usr/local/sbin/bnetd /core`
 ```
