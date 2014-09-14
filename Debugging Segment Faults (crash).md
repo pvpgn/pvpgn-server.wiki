@@ -6,7 +6,7 @@ Linux
 ---
 1. First you have to compile `bnetd` with additional symbolic debugging information. It can be done by passing `-g` command line parameter to gcc compiler. Otherwise `gdb` will not show a line in source code where a server process is terminated.
 
- You can do this by adding a new flag when generate files with cmake: `-D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS}`. 
+ You can do this by adding a new flag when generate files with cmake: `-D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -g"`. 
  
  For example:
 `cmake -D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -g" -D WITH_MYSQL=true -D WITH_LUA=true ../`
