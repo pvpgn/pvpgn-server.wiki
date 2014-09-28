@@ -4,19 +4,19 @@ Windows
 
 Linux
 ---
-1. First you have to compile `bnetd` with additional symbolic debugging information. It can be done by passing `-g` command line parameter to gcc compiler. Otherwise `gdb` will not show a line in source code where a server process is terminated.
+1. First you have to compile `bnetd` with additional symbolic debugging information. It can be done by passing `-g` command line parameter to gcc compiler. Otherwise, `gdb` will not show the line from the source code where the server process terminated.
 
- You can do this by adding a new flag when generate files with cmake: `-D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -g"`. 
+ You can do this by adding a new flag when generatIng files with cmake: `-D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -g"`. 
  
  For example:
 `cmake -D CMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -g" -D WITH_MYSQL=true -D WITH_LUA=true ../`
-2. Run `make && make install` as usually to build and install PvPGN files.
+2. Run `make && make install` as usual to build and install PvPGN files.
 
-3. Run command `ulimit -c`. If output is `0` then set it to unlimit by running `ulimit -c unlimited`. Otherwise crash dump will not be able to write into a file.
+3. Run command `ulimit -c`. If output is `0` then set it to unlimit by running `ulimit -c unlimited`. Otherwise, a crash dump will not be written to a file.
 
-4. Run PvPGN from `/usr/local/sbin/bnetd` and reproduce a server crash. Crash dump should be written into a file named `core`. On my system it appears in the root directory `/`, so full path to the file is `/core`. On your system it can be located near the program `bnetd` and with other file name like `core.12345` where 12345 is a `bnetd` process id.
+4. Run PvPGN from `/usr/local/sbin/bnetd` and reproduce a server crash. Crash dumps should be written into a file named `core`. On my system it appears in the root directory `/`, so full path to the file is `/core`. On your system, it can be located near the program `bnetd` and with other file name like `core.12345` where 12345 is the `bnetd` process id.
 
-5. Install utility gdb with `apt-get install gdb`. Open a crash dump file using syntax `gdb PATH_TO_BNETD PATH_TO_CRASH_DUMP`. For example: `gdb /usr/local/sbin/bnetd /core`
+5. Install gdb with `apt-get install gdb`. Open a crash dump file using syntax `gdb PATH_TO_BNETD PATH_TO_CRASH_DUMP`. For example: `gdb /usr/local/sbin/bnetd /core`
 ```
 # gdb bnetd /core
 GNU gdb (GDB) 7.4.1-debian
@@ -40,7 +40,7 @@ warning: Source file is more recent than executable.
 179     return *(int*)0;
 (gdb)
 ```
-Here you can see that segfault is on line `179     return *(int*)0;` (I add this test code specially to make a crash).
+Here you can see that the segfault is on line `179     return *(int*)0;` (I added this test code specifically to make this crash).
 
 Write `bt full` &mdash; this will show a full stack trace:
 ```
