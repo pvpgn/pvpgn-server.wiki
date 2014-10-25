@@ -1,6 +1,23 @@
 Windows
 ---
-// TODO
+1. Your PvPGN must be compiled in `Debug` mode. 
+
+ a) The mode can be switched from `Release` to `Debug` in [Magic Builder](https://github.com/HarpyWar/pvpgn-magic-builder/releases) (`pvpgn_build.bat` [line 323](https://github.com/HarpyWar/pvpgn-magic-builder/blob/master/build_pvpgn.bat#L323)). 
+Change `... /p:Configuration=Release ...` &rarr; ``... /p:Configuration=Debug ...`` on that line. After build  save a file `build\src\bnetd\Debug\bnetd.pdb`
+
+ b) Use [PvPGN Development Kit](https://github.com/HarpyWar/pvpgn-magic-builder/releases) and switch project mode to Debug. After build save a file `build\projects\bnetd\bnetd\Debug\bnetd.pdb`
+
+2. Run `PvPGN.exe` and reproduce a server crash. A dump file should be appear in the directory with a name like `PvPGN_20141025_191719.dmp`:
+
+ ![](http://i.imgur.com/BKLGpee.png)
+
+3. Create a new issue with a bug report (including reproduction steps).
+ 
+ a) Attach `*.dmp`(crash dump) and `*.pdb`(symbols) to an issue, so developers can explore it.
+
+ b) Explore a dump file yourself using Visual Studio. For this open a dump file, set path to symbols file and start debugging. The IDE should break on the line in code where the program was crashed.
+
+ ![](http://i.imgur.com/Nno6ReS.png)
 
 Linux
 ---
@@ -56,4 +73,4 @@ Write `bt full` &mdash; this will show a full stack trace:
 ```
 To exit from gdb write `q`.
 
-Well, now copy all the output text from `gdb` utility, upload on http://pastebin.com and create a new issue with a bug report.
+Well, now copy all the output text from `gdb` utility, upload to http://pastebin.com and create a new issue with a bug report (including reproduction steps).
