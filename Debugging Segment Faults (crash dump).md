@@ -13,7 +13,7 @@ Change `... /p:Configuration=Release ...` &rarr; ``... /p:Configuration=Debug ..
 
 3. Create a new issue with a bug report (including reproduction steps).
  
- a) Attach `*.dmp`(crash dump) and `*.pdb`(symbols) to an issue, so developers can explore it.
+ a) Attach `*.dmp`(crash dump), `*.pdb`(symbols) and `pvpgn.exe` to an issue, so developers can explore it.
 
  b) Explore a dump file yourself using Visual Studio. For this open a dump file, set path to symbols file and start debugging. The IDE should break on the line in code where the program was crashed.
 
@@ -71,6 +71,6 @@ Write `bt full` &mdash; this will show a full stack trace:
 (gdb) q
 #
 ```
-To exit from gdb write `q`.
+To exit from gdb send `q`.
 
 Well, now copy all the output text from `gdb` utility, upload to http://pastebin.com and create a new issue with a bug report (including reproduction steps).
