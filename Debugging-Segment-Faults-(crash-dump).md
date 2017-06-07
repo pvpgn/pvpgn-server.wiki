@@ -5,7 +5,7 @@ Windows
  a) The mode can be switched from `Release` to `Debug` in [Magic Builder](https://github.com/HarpyWar/pvpgn-magic-builder/releases) (`pvpgn_build.bat` [line 323](https://github.com/HarpyWar/pvpgn-magic-builder/blob/master/build_pvpgn.bat#L323)). 
 Change `... /p:Configuration=Release ...` &rarr; ``... /p:Configuration=Debug ...`` on that line. After build  save a file `build\src\bnetd\Debug\bnetd.pdb`
 
- b) Use [PvPGN Development Kit](https://github.com/HarpyWar/pvpgn-magic-builder/releases) and switch project mode to Debug. After build save a file `build\projects\bnetd\bnetd\Debug\bnetd.pdb`
+ b) Use Magic Builder script build_pvpgn_dev.bat to create Visual Studio solution. Open `pvpgn.sln`, select *bnetd* and switch project mode to Debug and build the project. After a compilation copy a file `bnetd.pdb`.
 
 2. Run `PvPGN.exe` and reproduce a server crash. A dump file should be appear in the directory with a name like `PvPGN_20141025_191719.dmp`:
 
